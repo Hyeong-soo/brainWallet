@@ -109,25 +109,41 @@ struct AuthGateView: View {
 
 struct MainTabView: View {
     let appState: AppState
+    @State private var selectedTab: Int
+
+    init(appState: AppState) {
+        self.appState = appState
+        let args = ProcessInfo.processInfo.arguments
+        if let idx = args.firstIndex(of: "--tab"), idx + 1 < args.count,
+           let tab = Int(args[idx + 1]) {
+            _selectedTab = State(initialValue: tab)
+        } else {
+            _selectedTab = State(initialValue: 0)
+        }
+    }
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             DashboardView(appState: appState)
                 .tabItem {
                     Label(String(localized: "tab.home"), systemImage: "house.fill")
                 }
+                .tag(0)
             LearningSessionView(appState: appState)
                 .tabItem {
                     Label(String(localized: "tab.learn"), systemImage: "brain")
                 }
+                .tag(1)
             ProgressTabView(appState: appState)
                 .tabItem {
                     Label(String(localized: "tab.progress"), systemImage: "chart.bar.fill")
                 }
+                .tag(2)
             SettingsView(appState: appState)
                 .tabItem {
                     Label(String(localized: "tab.settings"), systemImage: "gearshape.fill")
                 }
+                .tag(3)
         }
         .tint(BW.accent)
     }

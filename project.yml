@@ -22,11 +22,16 @@ targets:
         INFOPLIST_FILE: BrainWalletApp/Resources/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.brainwallet.app
         MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: 1
+        CURRENT_PROJECT_VERSION: 2
         SWIFT_VERSION: "5.9"
         GENERATE_INFOPLIST_FILE: true
         INFOPLIST_KEY_NSFaceIDUsageDescription: "BrainWallet uses Face ID to protect your mnemonic data."
         INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UIRequiresFullScreen: true
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: AN9C542482
 
   BrainWalletUITests:
     type: bundle.ui-testing

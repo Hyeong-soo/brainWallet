@@ -174,10 +174,10 @@ struct SettingsView: View {
         try? modelContext.delete(model: QuizResultEntity.self)
         UserDefaults.standard.removeObject(forKey: "wordProgress")
         UserDefaults.standard.removeObject(forKey: "gamificationStats")
-        UserDefaults.standard.removeObject(forKey: "isOnboardingComplete")
         appState.mnemonicWords = []
         appState.progress = []
         appState.gamificationStats = GamificationStats()
+        appState.isOnboardingComplete = false
         appState.notificationService.cancelAllNotifications()
         UIPasteboard.general.items = []
     }

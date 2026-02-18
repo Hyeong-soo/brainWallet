@@ -55,6 +55,73 @@ final class BrainWalletUITests: XCTestCase {
         }
     }
 
+    func testOnboardingFullFlow() throws {
+        app.launch()
+
+        // Dismiss any system alerts
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allowButton = springboard.buttons["Allow"]
+        if allowButton.waitForExistence(timeout: 3) {
+            allowButton.tap()
+        }
+
+        // 1. Welcome screen — tap start
+        guard app.staticTexts["BrainWallet"].waitForExistence(timeout: 10) else {
+            XCTFail("Welcome screen did not appear")
+            return
+        }
+        app.buttons.firstMatch.tap()
+        sleep(1)
+
+        // 2. Language selection — English should be default, tap next
+        let nextButton = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Next' OR label CONTAINS[c] '다음'")).firstMatch
+        if nextButton.waitForExistence(timeout: 5) {
+            nextButton.tap()
+            sleep(1)
+        }
+
+        // 3. Mnemonic input — enter 12 BIP-39 words
+        let testWords = ["abandon", "ability", "able", "about", "above",
+                         "absent", "absorb", "abstract", "absurd", "abuse",
+                         "access", "accident"]
+
+        for i in 0..<12 {
+            let textField = app.textFields.element(boundBy: i)
+            if textField.waitForExistence(timeout: 3) {
+                textField.tap()
+                textField.typeText(testWords[i])
+            }
+        }
+        sleep(1)
+
+        // Tap next/submit
+        let submitButton = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Next' OR label CONTAINS[c] '다음'")).firstMatch
+        if submitButton.waitForExistence(timeout: 3), submitButton.isEnabled {
+            submitButton.tap()
+            sleep(2)
+        }
+
+        // 4. Confirm screen — tap confirm
+        let confirmButton = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Confirm' OR label CONTAINS[c] '확인' OR label CONTAINS[c] 'Save' OR label CONTAINS[c] '저장'")).firstMatch
+        if confirmButton.waitForExistence(timeout: 5) {
+            confirmButton.tap()
+            sleep(3)
+        }
+
+        // 5. Complete screen — tap finish
+        let finishButton = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Start' OR label CONTAINS[c] '시작'")).firstMatch
+        if finishButton.waitForExistence(timeout: 5) {
+            finishButton.tap()
+            sleep(2)
+        }
+
+        let screenshot = app.screenshot()
+        let attachment = XCTAttachment(screenshot: screenshot)
+        attachment.name = "Onboarding_Complete"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     // MARK: - Tab Bar
 
     func testTabBarExistsAfterOnboarding() throws {
