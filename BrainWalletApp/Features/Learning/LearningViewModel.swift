@@ -24,6 +24,10 @@ final class LearningViewModel {
     var showSessionSummary = false
     var isReviewSession = false
 
+    // Word introduction
+    var showIntroduction = false
+    var introductionWords: [MnemonicWord] = []
+
     init(appState: AppState) {
         self.appState = appState
     }
@@ -54,7 +58,29 @@ final class LearningViewModel {
         totalQuestions = Self.questionsPerSession
         resetSession()
         isSessionActive = true
+
+        if shouldShowIntroduction() {
+            let positions = currentPhase.wordPositions
+            introductionWords = appState.mnemonicWords.filter { positions.contains($0.position) }
+                .sorted { $0.position < $1.position }
+            showIntroduction = true
+        } else {
+            generateNextQuestion()
+        }
+    }
+
+    func finishIntroduction() {
+        showIntroduction = false
+        introductionWords = []
         generateNextQuestion()
+    }
+
+    private func shouldShowIntroduction() -> Bool {
+        guard currentPhase != .integration else { return false }
+        let positions = currentPhase.wordPositions
+        return positions.allSatisfy { pos in
+            appState.progress.first(where: { $0.wordPosition == pos })?.state == .new
+        }
     }
 
     func startReviewSession() {
@@ -220,6 +246,8 @@ final class LearningViewModel {
         sessionResults = []
         showResult = false
         showSessionSummary = false
+        showIntroduction = false
+        introductionWords = []
         currentQuestion = nil
         lastResult = nil
     }

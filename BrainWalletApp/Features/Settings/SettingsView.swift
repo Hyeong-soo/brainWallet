@@ -65,6 +65,32 @@ struct SettingsView: View {
 
                         settingsGroup {
                             settingsRow(
+                                icon: "hand.raised",
+                                iconColor: BW.accent,
+                                title: String(localized: "settings.privacy")
+                            ) {
+                                EmptyView()
+                            }
+                            .onTapGesture {
+                                if let url = URL(string: "https://tinted-jump-90a.notion.site/BrainWallet-Privacy-Policy-30aeba893f038039b0c0ded71af09159") {
+                                    UIApplication.shared.open(url)
+                                }
+                            }
+
+                            settingsRow(
+                                icon: "questionmark.circle",
+                                iconColor: BW.accent,
+                                title: String(localized: "settings.support")
+                            ) {
+                                EmptyView()
+                            }
+                            .onTapGesture {
+                                if let url = URL(string: "https://tinted-jump-90a.notion.site/BrainWallet-Customer-Support-30aeba893f038043a2cec6c7f3d18f98") {
+                                    UIApplication.shared.open(url)
+                                }
+                            }
+
+                            settingsRow(
                                 icon: "info.circle",
                                 iconColor: BW.textMuted,
                                 title: String(localized: "settings.about.version")
@@ -152,6 +178,8 @@ struct SettingsView: View {
         appState.mnemonicWords = []
         appState.progress = []
         appState.gamificationStats = GamificationStats()
+        appState.notificationService.cancelAllNotifications()
+        UIPasteboard.general.items = []
     }
 }
 

@@ -6,6 +6,7 @@ struct FillInBlankView: View {
     let blankedPositions: [Int]
     let choices: [String]?
     let allWords: [MnemonicWord]
+    let displayPositions: [Int]
     let onSubmit: ([String]) -> Void
 
     @State private var answers: [Int: String] = [:]
@@ -50,7 +51,7 @@ struct FillInBlankView: View {
     private var wordGrid: some View {
         ScrollView {
             LazyVStack(spacing: 6) {
-                ForEach(0..<12, id: \.self) { position in
+                ForEach(displayPositions, id: \.self) { position in
                     wordRow(for: position)
                 }
             }
@@ -79,6 +80,7 @@ struct FillInBlankView: View {
                     ))
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+                    .textContentType(.none)
                     .font(.system(size: 15, design: .monospaced))
                     .foregroundStyle(BW.textPrimary)
                     .focused($focusedPosition, equals: position)
@@ -211,7 +213,10 @@ struct FillInBlankView: View {
     }
 
     private var allBlanksFilled: Bool {
-        blankedPositions.allSatisfy { answers[$0] != nil && !answers[$0]!.isEmpty }
+        blankedPositions.allSatisfy { pos in
+            guard let answer = answers[pos] else { return false }
+            return !answer.isEmpty
+        }
     }
 
     private func submit() {

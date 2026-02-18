@@ -91,6 +91,10 @@ final class AppState {
         (try? learningStore?.loadQuizHistory()) ?? []
     }
 
+    func clearSensitiveData() {
+        mnemonicWords = []
+    }
+
     func scheduleNotifications() {
         notificationService.scheduleReviewReminders(from: progress)
         notificationService.scheduleStreakReminder()

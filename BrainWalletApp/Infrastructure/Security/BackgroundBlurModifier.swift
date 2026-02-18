@@ -9,7 +9,7 @@ struct BackgroundBlurModifier: ViewModifier {
             .overlay {
                 if showBlur {
                     Rectangle()
-                        .fill(.ultraThinMaterial)
+                        .fill(Color(red: 0.043, green: 0.043, blue: 0.055))
                         .ignoresSafeArea()
                         .transition(.opacity)
                 }

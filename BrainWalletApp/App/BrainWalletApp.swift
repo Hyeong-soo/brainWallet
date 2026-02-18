@@ -6,15 +6,46 @@ struct BrainWalletApp: App {
     let modelContainer: ModelContainer
 
     init() {
+        let schema = Schema([
+            WordProgressEntity.self,
+            QuizResultEntity.self,
+        ])
+        let config = ModelConfiguration(isStoredInMemoryOnly: false)
+
         do {
-            let schema = Schema([
-                WordProgressEntity.self,
-                QuizResultEntity.self,
-            ])
-            let config = ModelConfiguration(isStoredInMemoryOnly: false)
             modelContainer = try ModelContainer(for: schema, configurations: [config])
         } catch {
-            fatalError("Failed to create ModelContainer: \(error)")
+            // Migration failed — delete old store and retry with fresh database
+            let directory = config.url.deletingLastPathComponent()
+            let fm = FileManager.default
+            if let files = try? fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) {
+                for file in files where file.lastPathComponent.contains("default.store") {
+                    try? fm.removeItem(at: file)
+                }
+            }
+            do {
+                modelContainer = try ModelContainer(for: schema, configurations: [config])
+            } catch {
+                fatalError("Failed to create ModelContainer: \(error)")
+            }
+        }
+
+        // Exclude SwiftData files from backup and apply file protection
+        if let storeURL = modelContainer.configurations.first?.url {
+            let directory = storeURL.deletingLastPathComponent()
+            var resourceValues = URLResourceValues()
+            resourceValues.isExcludedFromBackup = true
+            var mutableURL = directory
+            try? mutableURL.setResourceValues(resourceValues)
+            let fileManager = FileManager.default
+            if let files = try? fileManager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) {
+                for file in files where file.lastPathComponent.contains("default.store") {
+                    try? (file as NSURL).setResourceValue(
+                        URLFileProtection.complete,
+                        forKey: .fileProtectionKey
+                    )
+                }
+            }
         }
 
         configureAppearance()

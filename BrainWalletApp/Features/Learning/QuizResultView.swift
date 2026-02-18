@@ -44,23 +44,25 @@ struct QuizResultView: View {
                 .background(BW.warning.opacity(0.12))
                 .clipShape(Capsule())
             } else {
-                VStack(spacing: 8) {
-                    Text("result.correct_answer")
-                        .font(.system(size: 14))
-                        .foregroundStyle(BW.textMuted)
-                    ForEach(Array(result.question.correctAnswers.enumerated()), id: \.offset) { index, answer in
-                        Text("\(result.question.targetPositions[index] + 1). \(answer)")
-                            .font(.system(size: 15, design: .monospaced))
-                            .foregroundStyle(BW.textPrimary)
+                SecureView {
+                    VStack(spacing: 8) {
+                        Text("result.correct_answer")
+                            .font(.system(size: 14))
+                            .foregroundStyle(BW.textMuted)
+                        ForEach(Array(result.question.correctAnswers.enumerated()), id: \.offset) { index, answer in
+                            Text("\(result.question.targetPositions[index] + 1). \(answer)")
+                                .font(.system(size: 15, design: .monospaced))
+                                .foregroundStyle(BW.textPrimary)
+                        }
                     }
+                    .padding(16)
+                    .background(BW.card)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .strokeBorder(BW.border, lineWidth: 1)
+                    )
                 }
-                .padding(16)
-                .background(BW.card)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(BW.border, lineWidth: 1)
-                )
             }
 
             Text("result.time \(String(format: "%.1f", result.responseTime))")

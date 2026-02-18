@@ -1,11 +1,18 @@
 import SwiftUI
 import SwiftData
+import BrainWalletCore
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @State private var appState = AppState()
     @State private var isAuthenticated = false
     @State private var isConfigured = false
+    @State private var showJailbreakWarning = false
+
+    private var isUITesting: Bool {
+        ProcessInfo.processInfo.arguments.contains("--skip-auth")
+    }
 
     var body: some View {
         Group {
@@ -20,7 +27,11 @@ struct ContentView: View {
             } else if !isAuthenticated {
                 AuthGateView {
                     Task {
-                        isAuthenticated = await appState.authService.authenticate()
+                        let success = await appState.authService.authenticate()
+                        if success {
+                            appState.loadData()
+                        }
+                        isAuthenticated = success
                     }
                 }
             } else {
@@ -31,10 +42,39 @@ struct ContentView: View {
         .onAppear {
             appState.configure(modelContainer: modelContext.container)
             isConfigured = true
-            if appState.isOnboardingComplete {
-                appState.loadData()
+            if ProcessInfo.processInfo.arguments.contains("--uitesting") {
+                appState.isOnboardingComplete = false
+            }
+            if isUITesting {
+                setupTestData()
+                isAuthenticated = true
+            }
+            if JailbreakDetector.isJailbroken {
+                showJailbreakWarning = true
             }
         }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase != .active && appState.isOnboardingComplete {
+                isAuthenticated = false
+                appState.clearSensitiveData()
+            }
+        }
+        .alert("Security Warning", isPresented: $showJailbreakWarning) {
+            Button("OK") {}
+        } message: {
+            Text("This device appears to be jailbroken. Your mnemonic data may be at risk. Use this app on a secure device for maximum protection.")
+        }
+    }
+
+    private func setupTestData() {
+        appState.isOnboardingComplete = true
+        let testWords = ["abandon", "ability", "able", "about", "above",
+                         "absent", "absorb", "abstract", "absurd", "abuse",
+                         "access", "accident"]
+        appState.mnemonicWords = testWords.enumerated().map {
+            MnemonicWord(position: $0.offset, word: $0.element, language: .english)
+        }
+        appState.progress = appState.spacedRepetitionEngine.initializeProgress()
     }
 }
 

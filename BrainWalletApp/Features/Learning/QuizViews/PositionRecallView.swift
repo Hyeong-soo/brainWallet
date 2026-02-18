@@ -28,6 +28,7 @@ struct PositionRecallView: View {
             TextField(String(localized: "quiz.position.placeholder"), text: $answer)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+                .textContentType(.none)
                 .font(.system(size: 20, design: .monospaced))
                 .foregroundStyle(BW.textPrimary)
                 .multilineTextAlignment(.center)

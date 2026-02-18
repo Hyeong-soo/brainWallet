@@ -65,7 +65,13 @@ final class KeychainService: SecureStorage, @unchecked Sendable {
     }
 
     func hasMnemonic() -> Bool {
-        (try? loadMnemonic()) != nil
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+            kSecReturnData as String: false,
+        ]
+        return SecItemCopyMatching(query as CFDictionary, nil) == errSecSuccess
     }
 }
 
@@ -76,9 +82,12 @@ enum KeychainError: Error, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .saveFailed(let status): "Failed to save to Keychain (status: \(status))"
-        case .loadFailed(let status): "Failed to load from Keychain (status: \(status))"
-        case .deleteFailed(let status): "Failed to delete from Keychain (status: \(status))"
+        case .saveFailed:
+            "Failed to save secure data. Please try again."
+        case .loadFailed:
+            "Failed to load secure data. Please try again."
+        case .deleteFailed:
+            "Failed to delete secure data. Please try again."
         }
     }
 }

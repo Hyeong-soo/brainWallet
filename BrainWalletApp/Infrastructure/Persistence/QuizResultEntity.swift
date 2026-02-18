@@ -4,17 +4,19 @@ import BrainWalletCore
 
 @Model
 final class QuizResultEntity {
-    var questionData: Data
-    var userAnswersData: Data
+    var quizTypeData: Data
+    var difficultyRaw: Int
+    var targetPositions: [Int]
     var isCorrect: Bool
     var responseTime: TimeInterval
     var xpEarned: Int
     var timestamp: Date
 
-    init(questionData: Data, userAnswersData: Data, isCorrect: Bool,
-         responseTime: TimeInterval, xpEarned: Int, timestamp: Date) {
-        self.questionData = questionData
-        self.userAnswersData = userAnswersData
+    init(quizTypeData: Data, difficultyRaw: Int, targetPositions: [Int],
+         isCorrect: Bool, responseTime: TimeInterval, xpEarned: Int, timestamp: Date) {
+        self.quizTypeData = quizTypeData
+        self.difficultyRaw = difficultyRaw
+        self.targetPositions = targetPositions
         self.isCorrect = isCorrect
         self.responseTime = responseTime
         self.xpEarned = xpEarned
@@ -22,11 +24,19 @@ final class QuizResultEntity {
     }
 
     convenience init(from result: QuizResult) {
-        let questionData = (try? JSONEncoder().encode(result.question)) ?? Data()
-        let answersData = (try? JSONEncoder().encode(result.userAnswers)) ?? Data()
+        // Store only quiz metadata — never persist mnemonic words
+        // Strip choices from fillInBlank to avoid leaking word data
+        let sanitizedType: QuizType = switch result.question.type {
+        case .fillInBlank(let positions, _):
+            .fillInBlank(blankedPositions: positions, choices: nil)
+        default:
+            result.question.type
+        }
+        let typeData = (try? JSONEncoder().encode(sanitizedType)) ?? Data()
         self.init(
-            questionData: questionData,
-            userAnswersData: answersData,
+            quizTypeData: typeData,
+            difficultyRaw: result.question.difficulty.rawValue,
+            targetPositions: result.question.targetPositions,
             isCorrect: result.isCorrect,
             responseTime: result.responseTime,
             xpEarned: result.xpEarned,
@@ -35,13 +45,21 @@ final class QuizResultEntity {
     }
 
     func toQuizResult() -> QuizResult? {
-        guard let question = try? JSONDecoder().decode(QuizQuestion.self, from: questionData),
-              let answers = try? JSONDecoder().decode([String].self, from: userAnswersData)
+        guard let quizType = try? JSONDecoder().decode(QuizType.self, from: quizTypeData),
+              let difficulty = DifficultyLevel(rawValue: difficultyRaw)
         else { return nil }
+
+        let question = QuizQuestion(
+            type: quizType,
+            difficulty: difficulty,
+            targetPositions: targetPositions,
+            correctAnswers: [],
+            timestamp: timestamp
+        )
 
         return QuizResult(
             question: question,
-            userAnswers: answers,
+            userAnswers: [],
             isCorrect: isCorrect,
             responseTime: responseTime,
             xpEarned: xpEarned,

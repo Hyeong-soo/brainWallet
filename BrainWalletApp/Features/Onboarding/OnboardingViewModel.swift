@@ -83,7 +83,7 @@ final class OnboardingViewModel {
             appState.saveProgress(appState.progress)
 
             // Clear clipboard for security
-            UIPasteboard.general.string = ""
+            UIPasteboard.general.items = []
 
             // Request notification permission
             _ = await appState.notificationService.requestPermission()

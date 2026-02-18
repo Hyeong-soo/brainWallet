@@ -1,5 +1,5 @@
 import Foundation
-import UserNotifications
+@preconcurrency import UserNotifications
 import BrainWalletCore
 
 final class LocalNotificationService: NotificationScheduler {
@@ -65,16 +65,19 @@ final class LocalNotificationService: NotificationScheduler {
         )
 
         // Schedule notifications for upcoming reviews
-        let upcoming = progress.filter { $0.nextReviewDate != nil && $0.nextReviewDate! > Date() }
-        let grouped = Dictionary(grouping: upcoming) { p -> Date in
-            // Round to nearest hour for grouping
+        let now = Date()
+        let upcoming = progress.compactMap { p -> (WordProgress, Date)? in
+            guard let date = p.nextReviewDate, date > now else { return nil }
+            return (p, date)
+        }
+        let grouped = Dictionary(grouping: upcoming) { pair -> Date in
             let calendar = Calendar.current
-            let components = calendar.dateComponents([.year, .month, .day, .hour], from: p.nextReviewDate!)
-            return calendar.date(from: components) ?? p.nextReviewDate!
+            let components = calendar.dateComponents([.year, .month, .day, .hour], from: pair.1)
+            return calendar.date(from: components) ?? pair.1
         }
 
-        for (date, words) in grouped {
-            try? scheduleReviewNotification(for: date, wordPositions: words.map(\.wordPosition))
+        for (date, pairs) in grouped {
+            try? scheduleReviewNotification(for: date, wordPositions: pairs.map(\.0.wordPosition))
         }
     }
 }

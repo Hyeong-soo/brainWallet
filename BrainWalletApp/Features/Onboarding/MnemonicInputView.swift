@@ -126,6 +126,7 @@ private struct WordInputRow: View {
             TextField(String(localized: "onboarding.input.placeholder"), text: $word)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+                .textContentType(.none)
                 .font(.system(size: 15, design: .monospaced))
                 .foregroundStyle(BW.textPrimary)
                 .focused(focusedField, equals: index)

@@ -24,6 +24,11 @@ struct LearningSessionView: View {
                             onStartLearning: { viewModel.startSession() },
                             onStartReview: { viewModel.startReviewSession() }
                         )
+                    } else if viewModel.showIntroduction {
+                        WordIntroductionView(
+                            words: viewModel.introductionWords,
+                            onFinish: { viewModel.finishIntroduction() }
+                        )
                     } else if viewModel.showSessionSummary {
                         SessionSummaryView(
                             correctCount: viewModel.sessionCorrectCount,
@@ -48,7 +53,9 @@ struct LearningSessionView: View {
                                 current: viewModel.questionIndex + 1,
                                 total: viewModel.totalQuestions
                             )
-                            QuizContentView(question: question, viewModel: viewModel)
+                            SecureView {
+                                QuizContentView(question: question, viewModel: viewModel)
+                            }
                         }
                     }
                 }
@@ -363,6 +370,7 @@ private struct QuizContentView: View {
                     blankedPositions: positions,
                     choices: choices,
                     allWords: viewModel.appState.mnemonicWords,
+                    displayPositions: viewModel.currentPhase.wordPositions,
                     onSubmit: { viewModel.submitAnswer(answers: $0) }
                 )
             case .sequenceOrdering:

@@ -1701,6 +1701,176 @@
         }
       }
     },
+    "learn.intro.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Words"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로운 단어"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい単語"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新词汇"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevas palabras"
+          }
+        }
+      }
+    },
+    "learn.intro.subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap each card to reveal the word"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카드를 탭하여 단어를 확인하세요"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カードをタップして単語を確認"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击卡片查看单词"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca cada tarjeta para revelar la palabra"
+          }
+        }
+      }
+    },
+    "learn.intro.tap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to reveal"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭하여 확인"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップして確認"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击查看"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para revelar"
+          }
+        }
+      }
+    },
+    "learn.intro.next": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Word"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 단어"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次の単語"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一个词"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente palabra"
+          }
+        }
+      }
+    },
+    "learn.intro.start": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Quiz"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "퀴즈 시작"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クイズ開始"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始测验"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar prueba"
+          }
+        }
+      }
+    },
     "learn.start": {
       "localizations": {
         "en": {
@@ -3433,6 +3603,24 @@
             "value": "Acerca de"
           }
         }
+      }
+    },
+    "settings.privacy": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Privacy Policy" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "개인정보처리방침" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "プライバシーポリシー" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "隐私政策" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Política de privacidad" } }
+      }
+    },
+    "settings.support": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Support" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "고객 지원" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "サポート" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "客户支持" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Soporte" } }
       }
     },
     "settings.about.version": {
