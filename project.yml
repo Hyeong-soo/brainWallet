@@ -31,7 +31,7 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UIRequiresFullScreen: true
         CODE_SIGN_STYLE: Automatic
-        DEVELOPMENT_TEAM: AN9C542482
+        # DEVELOPMENT_TEAM: Set your own Apple Developer Team ID here
 
   BrainWalletUITests:
     type: bundle.ui-testing

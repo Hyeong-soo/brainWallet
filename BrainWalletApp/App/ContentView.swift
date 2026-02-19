@@ -10,9 +10,13 @@ struct ContentView: View {
     @State private var isConfigured = false
     @State private var showJailbreakWarning = false
 
+    #if DEBUG
     private var isUITesting: Bool {
         ProcessInfo.processInfo.arguments.contains("--skip-auth")
     }
+    #else
+    private var isUITesting: Bool { false }
+    #endif
 
     var body: some View {
         Group {
@@ -42,6 +46,7 @@ struct ContentView: View {
         .onAppear {
             appState.configure(modelContainer: modelContext.container)
             isConfigured = true
+            #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--uitesting") {
                 appState.isOnboardingComplete = false
             }
@@ -49,6 +54,7 @@ struct ContentView: View {
                 setupTestData()
                 isAuthenticated = true
             }
+            #endif
             if JailbreakDetector.isJailbroken {
                 showJailbreakWarning = true
             }
@@ -66,6 +72,7 @@ struct ContentView: View {
         }
     }
 
+    #if DEBUG
     private func setupTestData() {
         appState.isOnboardingComplete = true
         let testWords = ["abandon", "ability", "able", "about", "above",
@@ -76,6 +83,7 @@ struct ContentView: View {
         }
         appState.progress = appState.spacedRepetitionEngine.initializeProgress()
     }
+    #endif
 }
 
 struct AuthGateView: View {

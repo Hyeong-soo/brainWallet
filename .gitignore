@@ -3,8 +3,15 @@
 *.xcworkspace
 xcuserdata/
 DerivedData/
+build/
 *.xcscmblueprint
 *.xccheckout
+
+# Archives & Distribution
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
 
 # Swift Package Manager
 .build/
@@ -17,3 +24,4 @@ DerivedData/
 
 # Secrets
 *.env
+*.env.local
